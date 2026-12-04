@@ -55,6 +55,7 @@ export async function downloadAndVerify(url: string, expectedSha256: string): Pr
     responseType: "stream",
     headers: {
       "x-worker-secret": config.workerSecret,
+      "x-worker-id": config.workerId,
       "x-worker-version": config.version,
     },
     timeout: 120_000,

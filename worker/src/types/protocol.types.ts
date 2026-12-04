@@ -86,10 +86,4 @@ export interface AssignJobMessage {
   channelId: string;
   maxDurationSeconds: number;
   uploadProxyUrl: string;
-  azuracast: {
-    baseUrl: string;
-    apiKey: string;
-    stationId: string;
-    playlistId: string;
-  };
 }

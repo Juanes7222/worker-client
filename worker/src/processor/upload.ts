@@ -2,6 +2,7 @@ import fs from "fs";
 import path from "path";
 import FormData from "form-data";
 import axios, { AxiosError } from "axios";
+import { config } from "../config";
 import { logger } from "../logger";
 
 export interface UploadResult {
@@ -86,6 +87,7 @@ export async function uploadToAzuracast(
     const response = await axios.post(uploadProxyUrl, form, {
       headers: {
         "X-Worker-Secret": workerSecret,
+        "X-Worker-Id": config.workerId,
         "X-Job-Id": jobId,
         ...form.getHeaders(),
         "content-length": contentLength,

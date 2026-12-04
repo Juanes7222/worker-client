@@ -36,7 +36,7 @@ function connect(): void {
       name: config.workerName,
       maxConcurrentJobs: config.maxConcurrentJobs,
       version: config.version,
-    } as unknown as WorkerMessage);
+    });
     startHeartbeat();
     startPolling();
   });
@@ -135,6 +135,7 @@ function startPolling(): void {
       const res = await axios.get(`${base}/workers/updates/latest`, {
         headers: {
           "x-worker-secret": config.workerSecret,
+          "x-worker-id": config.workerId,
           "x-worker-version": config.version,
         },
         validateStatus: (s) => s === 200 || s === 204,
@@ -221,7 +222,7 @@ async function uploadWithRetries(
 }
 
 async function handleJob(job: AssignJobMessage): Promise<void> {
-  const { jobId, videoId, url, azuracast } = job;
+  const { jobId, videoId, url } = job;
 
   activeJobs++;
   logger.info("WorkerClient", "Job started", { jobId, videoId, activeJobs });
@@ -240,7 +241,6 @@ async function handleJob(job: AssignJobMessage): Promise<void> {
         duration: meta.duration,
         max: job.maxDurationSeconds,
       });
-      reportStatus(jobId, "IGNORED");
       send({
         type: "job_done",
         workerId: config.workerId,
